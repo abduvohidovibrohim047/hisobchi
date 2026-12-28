@@ -746,3 +746,109 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
     animation:none !important;
   }
 }
+
+/* Section heading motion */
+.topbar,
+.section-toolbar,
+.panel-head,
+.modal-head,
+.login-copy{
+  position:relative;
+}
+
+.topbar{
+  animation:heading-enter .42s ease-out both;
+}
+
+.section-toolbar{
+  overflow:hidden;
+  padding:8px 0 13px;
+  animation:heading-enter .48s ease-out both;
+}
+.section-toolbar::after,
+.panel-head::after,
+.modal-head::after{
+  content:"";
+  position:absolute;
+  left:0;
+  bottom:0;
+  height:2px;
+  width:72px;
+  border-radius:999px;
+  background:linear-gradient(90deg,#2563eb,#06b6d4,#7c3aed);
+  transform-origin:left;
+  animation:heading-line 1s .18s cubic-bezier(.2,.8,.2,1) both;
+  box-shadow:0 3px 8px rgba(37,99,235,.18);
+}
+.section-toolbar h2,
+.panel-head h3,
+.modal-head h2,
+.login-copy h1{
+  animation:heading-title-enter .48s .08s cubic-bezier(.2,.8,.2,1) both;
+}
+.section-toolbar p,
+.panel-head p,
+.login-copy p{
+  animation:heading-copy-enter .48s .16s ease-out both;
+}
+
+.section-toolbar:hover::after,
+.panel-head:hover::after,
+.modal-head:hover::after{
+  width:100%;
+  transition:width .35s cubic-bezier(.2,.8,.2,1);
+}
+
+.panel-head{
+  overflow:hidden;
+}
+.panel-head::after{
+  width:46px;
+  height:1px;
+  bottom:-1px;
+  opacity:.8;
+}
+
+.modal-head::after{
+  width:44px;
+  height:1px;
+  bottom:-8px;
+}
+
+.login-copy .eyebrow{
+  display:inline-block;
+  animation:heading-eyebrow-enter .38s ease-out both;
+}
+
+@keyframes heading-enter{
+  from{opacity:0;transform:translateY(-7px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes heading-title-enter{
+  from{opacity:0;transform:translateX(-10px);letter-spacing:.2em}
+  to{opacity:1;transform:translateX(0);letter-spacing:normal}
+}
+@keyframes heading-copy-enter{
+  from{opacity:0;transform:translateY(5px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes heading-eyebrow-enter{
+  from{opacity:0;transform:translateY(-4px) scale(.96)}
+  to{opacity:1;transform:none}
+}
+@keyframes heading-line{
+  from{opacity:0;transform:scaleX(0)}
+  to{opacity:1;transform:scaleX(1)}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .topbar,.section-toolbar,.panel-head,.modal-head,.login-copy,
+  .section-toolbar h2,.panel-head h3,.modal-head h2,.login-copy h1,
+  .section-toolbar p,.panel-head p,.login-copy p,.login-copy .eyebrow,
+  .section-toolbar::after,.panel-head::after,.modal-head::after{
+    animation:none !important;
+  }
+  .section-toolbar:hover::after,.panel-head:hover::after,.modal-head:hover::after{
+    transition:none;
+  }
+}
