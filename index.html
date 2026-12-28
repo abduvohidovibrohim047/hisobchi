@@ -18,6 +18,47 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body class="min-h-screen bg-slate-50 text-slate-800">
+  <section class="login-screen" id="loginScreen" aria-label="Hisobchi tizimiga kirish">
+    <div class="login-card">
+      <div class="login-brand">
+        <span class="brand-icon">H</span>
+        <div><strong>hisobchi</strong><small>BUSINESS PANEL</small></div>
+      </div>
+      <div class="login-copy">
+        <span class="eyebrow">XUSH KELIBSIZ</span>
+        <h1>Hisobingizga kiring</h1>
+        <p>Buyurtmalar, xarajatlar va moliyaviy natijalaringizni boshqarish uchun tizimga kiring.</p>
+      </div>
+      <form id="loginForm" class="login-form">
+        <label for="loginEmail">Elektron pochta yoki login
+          <input id="loginEmail" name="email" type="text" autocomplete="username" required placeholder="admin">
+        </label>
+        <label for="loginPassword">Parol
+          <span class="password-field">
+            <input id="loginPassword" name="password" type="password" autocomplete="current-password" required placeholder="Parolni kiriting">
+            <button type="button" id="togglePassword" aria-label="Parolni ko‘rsatish">Ko‘rsatish</button>
+          </span>
+        </label>
+        <div class="login-options">
+          <label><input type="checkbox" name="remember"> Eslab qolish</label>
+          <button type="button" class="text-button" id="demoFill">Demo ma’lumotlari</button>
+        </div>
+        <p class="login-error" id="loginError" role="alert"></p>
+        <button class="login-submit" type="submit">Tizimga kirish <span aria-hidden="true">→</span></button>
+      </form>
+      <p class="login-demo">Demo: <b>admin</b> / <b>admin123</b></p>
+    </div>
+    <div class="login-visual" aria-hidden="true">
+      <div class="login-visual-orb"></div>
+      <div class="login-visual-grid"></div>
+      <div class="login-visual-card">
+        <span>Bugungi holat</span>
+        <strong>Biznesingiz nazoratda</strong>
+        <div class="login-mini-chart"><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+    </div>
+  </section>
+  <div class="app-shell" id="appShell">
   <aside class="sidebar bg-white shadow-sm">
     <a class="brand" href="#"><span class="brand-icon">H</span><span>hisobchi<small>BUSINESS PANEL</small></span></a>
     <div class="side-label">ASOSIY</div>
@@ -76,6 +117,7 @@
   <div class="modal" id="orderModal"><div class="modal-card"><div class="modal-head"><div><span class="eyebrow">YANGI YOZUV</span><h2>Buyurtma qo‘shish</h2></div><button class="close" data-close="orderModal">×</button></div><form id="orderForm"><label>Mijoz ismi<input name="name" required maxlength="80" placeholder="Masalan: Ali Valiyev"></label><label>Telefon raqami<input name="phone" required maxlength="20" placeholder="+998 90 123 45 67"></label><label>Mahsulot yoki xizmat<input name="product" required maxlength="100" placeholder="Mahsulot nomi"></label><div class="form-row"><label>Miqdor<input name="quantity" type="number" min="0.01" step="0.01" required placeholder="1"></label><label>Birlik narxi (so‘m)<input name="price" type="number" min="0" step="1" required placeholder="100000"></label></div><label>Izoh (ixtiyoriy)<textarea name="note" rows="2" placeholder="Qo‘shimcha ma’lumot"></textarea></label><div class="calculated">Jami summa <strong id="liveTotal">0 so‘m</strong></div><div class="modal-actions"><button type="button" class="cancel-btn" data-close="orderModal">Bekor qilish</button><button class="add-btn" type="submit">Saqlash</button></div></form></div></div>
 
   <div class="modal" id="expenseModal"><div class="modal-card small-modal"><div class="modal-head"><div><span class="eyebrow">MOLIYA</span><h2>Xarajat qo‘shish</h2></div><button class="close" data-close="expenseModal">×</button></div><form id="expenseForm"><label>Xarajat nomi<input name="title" required maxlength="100" placeholder="Masalan: Yetkazib berish"></label><label>Summa (so‘m)<input name="amount" type="number" min="1" step="1" required placeholder="50000"></label><label>Sana<input name="date" type="date" required></label><div class="modal-actions"><button type="button" class="cancel-btn" data-close="expenseModal">Bekor qilish</button><button class="add-btn" type="submit">Saqlash</button></div></form></div></div>
+  </div>
   <div class="toast" id="toast"></div>
   <script src="script.js"></script>
 </body>

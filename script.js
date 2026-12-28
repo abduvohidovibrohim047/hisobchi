@@ -10,6 +10,13 @@ async function api(path, options = {}) {
     const getLocalData = () => JSON.parse(localStorage.getItem(storageKey) || '{"orders":[],"expenses":[]}');
     const setLocalData = value => localStorage.setItem(storageKey, JSON.stringify(value));
     const method = options.method || "GET";
+    if (path === "/api/login" && method === "POST") {
+      const body = options.body ? JSON.parse(options.body) : {};
+      if ((body.login === "admin" || body.login === "admin@hisobchi.uz") && body.password === "admin123") {
+        return { ok: true, name: "Administrator" };
+      }
+      throw new Error("Login yoki parol noto'g'ri.");
+    }
     if (path === "/api/state" && method === "GET") return getLocalData();
 
     const body = options.body ? JSON.parse(options.body) : {};
@@ -248,4 +255,49 @@ $("#exportBtn").addEventListener("click", () => {
 });
 
 $("#today").textContent = new Date().toLocaleDateString("uz-UZ", { day:"numeric", month:"long", year:"numeric" });
-loadData();
+
+const sessionKey = "hisobchi_session";
+
+function showApp() {
+  $("#loginScreen").classList.add("logged-in");
+  $("#appShell").classList.add("active");
+  document.body.classList.add("authenticated");
+  loadData();
+}
+
+function initAuth() {
+  const session = localStorage.getItem(sessionKey);
+  if (session) showApp();
+}
+
+$("#loginForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const fd = new FormData(form);
+  const login = fd.get("email").trim();
+  const password = fd.get("password");
+  const error = $("#loginError");
+  error.textContent = "";
+  try {
+    await api("/api/login", { method: "POST", body: JSON.stringify({ login, password }) });
+    localStorage.setItem(sessionKey, JSON.stringify({ login, name: "Administrator" }));
+    showApp();
+  } catch (err) {
+    error.textContent = err.message;
+  }
+});
+
+$("#togglePassword").addEventListener("click", () => {
+  const input = $("#loginPassword");
+  const show = input.type === "password";
+  input.type = show ? "text" : "password";
+  $("#togglePassword").textContent = show ? "Yashirish" : "Ko‘rsatish";
+});
+
+$("#demoFill").addEventListener("click", () => {
+  $("#loginEmail").value = "admin";
+  $("#loginPassword").value = "admin123";
+  $("#loginPassword").focus();
+});
+
+initAuth();

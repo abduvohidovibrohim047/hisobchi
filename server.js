@@ -23,6 +23,15 @@ app.get("/api/state", (_req, res) => {
   res.json(readData());
 });
 
+app.post("/api/login", (req, res) => {
+  const login = process.env.APP_LOGIN || "admin";
+  const password = process.env.APP_PASSWORD || "admin123";
+  if (String(req.body.login || "") === login && String(req.body.password || "") === password) {
+    return res.json({ ok: true, name: "Administrator" });
+  }
+  return res.status(401).json({ error: "Login yoki parol noto'g'ri." });
+});
+
 app.post("/api/orders", (req, res) => {
   const { name, phone, product, quantity, price, note = "", date, status = "Yangi" } = req.body;
   if (!name || !phone || !product || Number(quantity) <= 0 || Number(price) < 0) {
