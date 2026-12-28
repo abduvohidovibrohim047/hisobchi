@@ -266,7 +266,7 @@ function showApp() {
 }
 
 function initAuth() {
-  const session = localStorage.getItem(sessionKey);
+  const session = localStorage.getItem(sessionKey) || sessionStorage.getItem(sessionKey);
   if (session) showApp();
 }
 
@@ -280,7 +280,9 @@ $("#loginForm").addEventListener("submit", async event => {
   error.textContent = "";
   try {
     await api("/api/login", { method: "POST", body: JSON.stringify({ login, password }) });
-    localStorage.setItem(sessionKey, JSON.stringify({ login, name: "Administrator" }));
+    const session = JSON.stringify({ login, name: "Administrator" });
+    if (form.elements.remember.checked) localStorage.setItem(sessionKey, session);
+    else sessionStorage.setItem(sessionKey, session);
     showApp();
   } catch (err) {
     error.textContent = err.message;
