@@ -965,3 +965,119 @@ button:not(:disabled):active,
     transition:none;
   }
 }
+
+/* Icon and button motion — final, conflict-safe rules */
+.nav-icon svg,
+.help-icon svg,
+.stat-icon svg,
+.round-icon svg,
+.welcome-art svg,
+.icon-btn svg,
+.button-icon,
+.wave-icon{
+  transform-box:fill-box;
+  transform-origin:center;
+  backface-visibility:hidden;
+  will-change:transform;
+}
+
+.nav-icon svg{
+  transition:transform .22s cubic-bezier(.2,.8,.2,1),filter .22s ease;
+}
+.nav:hover .nav-icon svg,
+.nav.active .nav-icon svg{
+  animation:icon-nudge-turn .65s cubic-bezier(.2,.8,.2,1) both;
+  filter:drop-shadow(0 3px 5px rgba(37,99,235,.18));
+}
+
+.stat-icon svg,
+.round-icon svg,
+.help-icon svg{
+  transition:transform .22s cubic-bezier(.2,.8,.2,1),filter .22s ease;
+}
+.stat-card:hover .stat-icon svg,
+.panel:hover .round-icon svg,
+.help-card:hover .help-icon svg{
+  animation:icon-nudge-turn .7s cubic-bezier(.2,.8,.2,1) both;
+}
+
+.welcome-art svg{
+  transition:transform .35s cubic-bezier(.2,.8,.2,1);
+}
+.welcome:hover .welcome-art svg{
+  animation:icon-nudge-turn .8s cubic-bezier(.2,.8,.2,1) both;
+}
+
+.icon-btn svg,
+.button-icon{
+  transition:transform .22s cubic-bezier(.2,.8,.2,1);
+}
+.icon-btn:hover svg{
+  animation:icon-nudge-turn .65s cubic-bezier(.2,.8,.2,1) both;
+}
+.add-btn:hover .button-icon{
+  animation:icon-nudge-turn .65s cubic-bezier(.2,.8,.2,1) both;
+}
+
+.add-btn,
+.login-submit,
+.icon-btn,
+.nav,
+.close,
+.cancel-btn,
+.link-btn,
+.text-button{
+  transition:
+    transform .18s cubic-bezier(.2,.8,.2,1),
+    box-shadow .18s ease,
+    background .18s ease,
+    color .18s ease,
+    border-color .18s ease;
+  will-change:transform;
+}
+
+.add-btn:hover,
+.login-submit:hover,
+.icon-btn:hover,
+.close:hover,
+.cancel-btn:hover,
+.link-btn:hover,
+.text-button:hover{
+  transform:translateY(-2px);
+}
+
+.add-btn:active,
+.login-submit:active,
+.icon-btn:active,
+.nav:active,
+.close:active,
+.cancel-btn:active,
+.link-btn:active,
+.text-button:active{
+  transform:translateY(0) scale(.96);
+  transition-duration:.08s;
+}
+
+.nav:active{box-shadow:none}
+
+@keyframes icon-nudge-turn{
+  0%{transform:rotate(0deg) scale(1)}
+  55%{transform:rotate(18deg) scale(1.08)}
+  100%{transform:rotate(360deg) scale(1)}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .nav:hover .nav-icon svg,
+  .nav.active .nav-icon svg,
+  .stat-card:hover .stat-icon svg,
+  .panel:hover .round-icon svg,
+  .help-card:hover .help-icon svg,
+  .welcome:hover .welcome-art svg,
+  .icon-btn:hover svg,
+  .add-btn:hover .button-icon{
+    animation:none !important;
+  }
+  .add-btn,.login-submit,.icon-btn,.nav,.close,.cancel-btn,.link-btn,.text-button{
+    transition:none;
+  }
+}
