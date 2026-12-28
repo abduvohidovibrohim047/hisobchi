@@ -1081,3 +1081,93 @@ button:not(:disabled):active,
     transition:none;
   }
 }
+
+/* Apply icon and button motion across every section/page */
+.page.active > .section-toolbar,
+.page.active > .stats,
+.page.active > .panel,
+.page.active > .content-grid,
+.page.active > .welcome,
+.page.active > .report-note{
+  animation:all-section-enter .42s cubic-bezier(.2,.8,.2,1) both;
+}
+
+.page.active > .stats{animation-delay:.06s}
+.page.active > .panel,.page.active > .content-grid{animation-delay:.1s}
+.page.active > .report-note{animation-delay:.12s}
+
+.page.active button,
+.page.active .nav,
+.page.active .stat-icon,
+.page.active .round-icon,
+.page.active svg{
+  -webkit-tap-highlight-color:transparent;
+}
+
+.page.active button{
+  transition:
+    transform .18s cubic-bezier(.2,.8,.2,1),
+    box-shadow .18s ease,
+    background .18s ease,
+    color .18s ease,
+    border-color .18s ease;
+}
+.page.active button:hover{transform:translateY(-2px)}
+.page.active button:active{transform:translateY(0) scale(.96);transition-duration:.08s}
+
+.page.active .stat-icon svg,
+.page.active .round-icon svg,
+.page.active .panel-head svg,
+.page.active .section-toolbar svg,
+.page.active .welcome-art svg,
+.page.active .button-icon{
+  transform-box:fill-box;
+  transform-origin:center;
+  transition:transform .28s cubic-bezier(.2,.8,.2,1),filter .22s ease;
+  will-change:transform;
+}
+
+.page.active .stat-card:hover .stat-icon svg,
+.page.active .panel:hover .round-icon svg,
+.page.active .panel:hover .panel-head svg,
+.page.active .section-toolbar:hover svg,
+.page.active .welcome:hover .welcome-art svg{
+  animation:all-section-icon-turn .65s cubic-bezier(.2,.8,.2,1) both;
+  filter:drop-shadow(0 4px 6px rgba(37,99,235,.16));
+}
+
+.page.active .section-toolbar:hover,
+.page.active .panel:hover,
+.page.active .report-note:hover{
+  transform:translateY(-1px);
+  transition:transform .22s cubic-bezier(.2,.8,.2,1);
+}
+
+@keyframes all-section-enter{
+  from{opacity:0;transform:translateY(9px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes all-section-icon-turn{
+  0%{transform:rotate(0deg) scale(1)}
+  55%{transform:rotate(14deg) scale(1.08)}
+  100%{transform:rotate(360deg) scale(1)}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .page.active > .section-toolbar,
+  .page.active > .stats,
+  .page.active > .panel,
+  .page.active > .content-grid,
+  .page.active > .welcome,
+  .page.active > .report-note,
+  .page.active .stat-card:hover .stat-icon svg,
+  .page.active .panel:hover .round-icon svg,
+  .page.active .panel:hover .panel-head svg,
+  .page.active .section-toolbar:hover svg,
+  .page.active .welcome:hover .welcome-art svg{
+    animation:none !important;
+  }
+  .page.active button,.page.active .section-toolbar,.page.active .panel,.page.active .report-note{
+    transition:none;
+  }
+}
