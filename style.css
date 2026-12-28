@@ -682,11 +682,28 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 }
 
 .stat-icon svg{
-  animation:icon-soft-turn 16s cubic-bezier(.45,.05,.55,.95) infinite;
-  animation-play-state:running;
+  animation:stat-icon-rotate 10s linear infinite;
+  transform-box:fill-box;
+  transform-origin:center;
+  will-change:transform;
+  backface-visibility:hidden;
 }
 .stat-card:hover .stat-icon svg{
-  animation-duration:4s;
+  animation-duration:2.4s;
+}
+
+.stats .stat-card:nth-child(2n) .stat-icon svg{
+  animation-direction:reverse;
+  animation-duration:12s;
+}
+.stats .stat-card:nth-child(2n):hover .stat-icon svg{
+  animation-duration:3s;
+}
+
+@keyframes stat-icon-rotate{
+  from{transform:rotate(0deg) scale(1)}
+  50%{transform:rotate(180deg) scale(1.06)}
+  to{transform:rotate(360deg) scale(1)}
 }
 
 .round-icon svg{
