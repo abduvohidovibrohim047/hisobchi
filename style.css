@@ -653,3 +653,96 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   0%,100%{background-position:0% 50%}
   50%{background-position:100% 50%}
 }
+
+/* Smooth continuous icon rotation */
+.nav-icon svg,
+.help-icon svg,
+.stat-icon svg,
+.round-icon svg,
+.welcome-art svg,
+.icon-btn svg{
+  transform-box:fill-box;
+  transform-origin:center;
+  backface-visibility:hidden;
+  will-change:transform;
+}
+
+.nav-icon svg{
+  animation:icon-soft-turn 8s linear infinite;
+  animation-play-state:paused;
+}
+.nav:hover .nav-icon svg,
+.nav.active .nav-icon svg{
+  animation-play-state:running;
+}
+.nav.active .nav-icon svg{animation-duration:10s}
+
+.help-icon svg{
+  animation:icon-gentle-spin 7s linear infinite;
+}
+.help-card:hover .help-icon svg{
+  animation-duration:1.8s;
+}
+
+.stat-icon svg{
+  animation:icon-soft-turn 12s linear infinite;
+  animation-play-state:paused;
+}
+.stat-card:hover .stat-icon svg{
+  animation-play-state:running;
+  animation-duration:2.2s;
+}
+
+.round-icon svg{
+  animation:icon-gentle-spin 9s linear infinite;
+  animation-play-state:paused;
+}
+.panel:hover .round-icon svg{
+  animation-play-state:running;
+  animation-duration:3s;
+}
+
+.welcome-art svg{
+  animation:icon-balance-turn 12s ease-in-out infinite;
+}
+.welcome:hover .welcome-art svg{
+  animation-duration:4s;
+}
+
+.icon-btn:hover svg{
+  animation:icon-ring-turn .7s cubic-bezier(.2,.8,.2,1) both;
+}
+
+.button-icon{
+  transform-origin:center;
+  transition:transform .32s cubic-bezier(.2,.8,.2,1);
+}
+.add-btn:hover .button-icon{
+  transform:rotate(135deg);
+}
+
+@keyframes icon-soft-turn{
+  from{transform:rotate(0deg)}
+  to{transform:rotate(360deg)}
+}
+@keyframes icon-gentle-spin{
+  0%{transform:rotate(0deg)}
+  25%{transform:rotate(5deg)}
+  50%{transform:rotate(0deg)}
+  75%{transform:rotate(-5deg)}
+  100%{transform:rotate(360deg)}
+}
+@keyframes icon-balance-turn{
+  0%,100%{transform:rotate(-3deg) translateY(0)}
+  50%{transform:rotate(3deg) translateY(-2px)}
+}
+@keyframes icon-ring-turn{
+  0%{transform:rotate(0deg)}
+  100%{transform:rotate(360deg)}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .nav-icon svg,.help-icon svg,.stat-icon svg,.round-icon svg,.welcome-art svg,.icon-btn svg{
+    animation:none !important;
+  }
+}
