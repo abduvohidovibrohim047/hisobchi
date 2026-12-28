@@ -236,8 +236,9 @@ body{
 
 .nav.active{
   color:#2563eb;
-  border-color:#dbe6ff;
-  background:#eef4ff;
+  border-color:transparent;
+  background:transparent;
+  box-shadow:none;
 }
 .nav:hover,.nav.active{color:#2563eb}
 .nav b{color:#2563eb;background:#dfeaff}
@@ -514,18 +515,12 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 }
 
 .nav.active{
-  background:linear-gradient(90deg,#eef4ff,#f5f3ff);
-  border-color:#d8e3ff;
-  box-shadow:0 7px 16px rgba(37,99,235,.09);
+  background:transparent;
+  border-color:transparent;
+  box-shadow:none;
 }
 .nav.active::before{
-  content:"";
-  width:3px;
-  height:22px;
-  margin-left:-12px;
-  border-radius:999px;
-  background:linear-gradient(#2563eb,#7c3aed);
-  animation:accent-grow .3s ease-out both;
+  content:none;
 }
 
 .welcome{
