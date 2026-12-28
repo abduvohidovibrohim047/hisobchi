@@ -1188,3 +1188,30 @@ button:not(:disabled):active,
 .sidebar .nav[data-page="orders"].active{
   color:#718097 !important;
 }
+
+.sidebar .nav[data-page="orders"] b,
+.sidebar .nav[data-page="orders"]:hover b,
+.sidebar .nav[data-page="orders"].active b{
+  background:transparent !important;
+  background-image:none !important;
+  border:0 !important;
+  outline:0 !important;
+  box-shadow:none !important;
+  color:#718097 !important;
+  padding:0 !important;
+  margin-left:auto;
+}
+
+.sidebar .nav[data-page="orders"] .nav-icon,
+.sidebar .nav[data-page="orders"] .nav-icon svg,
+.sidebar .nav[data-page="orders"]:hover .nav-icon,
+.sidebar .nav[data-page="orders"]:hover .nav-icon svg,
+.sidebar .nav[data-page="orders"].active .nav-icon,
+.sidebar .nav[data-page="orders"].active .nav-icon svg{
+  color:#718097 !important;
+  filter:none !important;
+  text-shadow:none !important;
+  box-shadow:none !important;
+  transform:none !important;
+  animation:none !important;
+}
