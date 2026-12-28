@@ -314,3 +314,83 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
     transition-duration:.01ms !important;
   }
 }
+
+/* Icon and section motion */
+.nav-icon,
+.help-icon,
+.stat-icon,
+.round-icon,
+.icon-btn,
+.button-icon,
+.welcome-art{
+  will-change:transform;
+  transition:transform .2s ease,color .2s ease,background .2s ease,box-shadow .2s ease;
+}
+
+.nav-icon{color:#718097}
+.nav:hover .nav-icon{color:#2563eb;transform:translateY(-1px) scale(1.06)}
+.nav.active .nav-icon{
+  color:#2563eb;
+  filter:drop-shadow(0 3px 5px rgba(37,99,235,.18));
+}
+
+.help-icon{
+  color:#2563eb;
+  animation:icon-breathe 2.8s ease-in-out infinite;
+}
+.help-card:hover .help-icon{transform:rotate(8deg) scale(1.1)}
+
+.stat-icon svg{transition:transform .2s ease}
+.stat-card:hover .stat-icon svg{transform:rotate(-5deg) scale(1.12)}
+.stat-card:hover .stat-icon.green{background:#dff8ec;box-shadow:0 7px 16px rgba(5,150,105,.12)}
+.stat-card:hover .stat-icon.blue{background:#dfe8ff;box-shadow:0 7px 16px rgba(37,99,235,.12)}
+.stat-card:hover .stat-icon.orange{background:#ffecd3;box-shadow:0 7px 16px rgba(234,138,46,.12)}
+.stat-card:hover .stat-icon.purple{background:#ede5ff;box-shadow:0 7px 16px rgba(139,105,223,.12)}
+
+.round-icon{
+  background:linear-gradient(145deg,#eef4ff,#dfe8ff);
+  color:#2563eb;
+}
+.panel:hover .round-icon{transform:rotate(12deg) scale(1.06)}
+.welcome-art{color:rgba(255,255,255,.7)}
+.welcome:hover .welcome-art svg{transform:translate(3px,-3px) scale(1.03)}
+
+.icon-btn svg,.button-icon{
+  transition:transform .2s ease;
+}
+.icon-btn:hover svg{transform:rotate(-8deg) scale(1.08)}
+.add-btn:hover .button-icon{transform:rotate(90deg)}
+
+.welcome,
+.section-toolbar,
+.panel,
+.filters,
+.report-note{
+  animation:section-enter .38s ease-out both;
+}
+.section-toolbar{animation-delay:.04s}
+.content-grid .panel:nth-child(1){animation-delay:.08s}
+.content-grid .panel:nth-child(2){animation-delay:.13s}
+.page:not(.active) .welcome,
+.page:not(.active) .panel,
+.page:not(.active) .stats,
+.page:not(.active) .section-toolbar{animation:none}
+
+.sidebar .nav:nth-of-type(1){animation:nav-enter .28s .03s ease-out both}
+.sidebar .nav:nth-of-type(2){animation:nav-enter .28s .07s ease-out both}
+.sidebar .nav:nth-of-type(3){animation:nav-enter .28s .11s ease-out both}
+.sidebar .nav:nth-of-type(4){animation:nav-enter .28s .15s ease-out both}
+.sidebar .nav:nth-of-type(5){animation:nav-enter .28s .19s ease-out both}
+
+@keyframes section-enter{
+  from{opacity:0;transform:translateY(10px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes nav-enter{
+  from{opacity:0;transform:translateX(-8px)}
+  to{opacity:1;transform:translateX(0)}
+}
+@keyframes icon-breathe{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.08)}
+}
