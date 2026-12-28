@@ -659,7 +659,9 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .stat-icon svg,
 .round-icon svg,
 .welcome-art svg,
-.icon-btn svg{
+.icon-btn svg,
+.button-icon,
+.wave-icon{
   transform-box:fill-box;
   transform-origin:center;
   backface-visibility:hidden;
@@ -667,20 +669,20 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 }
 
 .nav-icon svg{
-  animation:icon-soft-turn 18s linear infinite;
+  animation:icon-soft-turn 18s cubic-bezier(.45,.05,.55,.95) infinite;
   animation-play-state:running;
 }
 .nav.active .nav-icon svg{animation-duration:12s}
 
 .help-icon svg{
-  animation:icon-soft-turn 14s linear infinite;
+  animation:icon-soft-turn 14s cubic-bezier(.45,.05,.55,.95) infinite;
 }
 .help-card:hover .help-icon svg{
   animation-duration:3s;
 }
 
 .stat-icon svg{
-  animation:icon-soft-turn 16s linear infinite;
+  animation:icon-soft-turn 16s cubic-bezier(.45,.05,.55,.95) infinite;
   animation-play-state:running;
 }
 .stat-card:hover .stat-icon svg{
@@ -688,7 +690,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 }
 
 .round-icon svg{
-  animation:icon-soft-turn 12s linear infinite;
+  animation:icon-soft-turn 12s cubic-bezier(.45,.05,.55,.95) infinite;
   animation-play-state:running;
 }
 .panel:hover .round-icon svg{
@@ -696,14 +698,14 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 }
 
 .welcome-art svg{
-  animation:icon-soft-turn 22s linear infinite;
+  animation:icon-soft-turn 22s cubic-bezier(.45,.05,.55,.95) infinite;
 }
 .welcome:hover .welcome-art svg{
   animation-duration:6s;
 }
 
 .icon-btn svg{
-  animation:icon-soft-turn 10s linear infinite;
+  animation:icon-soft-turn 10s cubic-bezier(.45,.05,.55,.95) infinite;
   animation-play-state:running;
 }
 .icon-btn:hover svg{
@@ -713,10 +715,14 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .button-icon{
   transform-origin:center;
   transition:transform .32s cubic-bezier(.2,.8,.2,1);
-  animation:icon-soft-turn 15s linear infinite;
+  animation:icon-soft-turn 15s cubic-bezier(.45,.05,.55,.95) infinite;
 }
 .add-btn:hover .button-icon{
   animation-duration:2s;
+}
+
+.wave-icon{
+  animation:icon-soft-turn 20s cubic-bezier(.45,.05,.55,.95) infinite;
 }
 
 @keyframes icon-soft-turn{
@@ -740,7 +746,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 }
 
 @media(prefers-reduced-motion:reduce){
-  .nav-icon svg,.help-icon svg,.stat-icon svg,.round-icon svg,.welcome-art svg,.icon-btn svg{
+  .nav-icon svg,.help-icon svg,.stat-icon svg,.round-icon svg,.welcome-art svg,.icon-btn svg,.button-icon,.wave-icon{
     animation:none !important;
   }
 }
