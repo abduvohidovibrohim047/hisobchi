@@ -738,6 +738,100 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   animation-duration:2s;
 }
 
+/* Animated button interactions */
+button,
+.link-btn,
+.text-button,
+.cancel-btn,
+.close,
+.password-field button{
+  -webkit-tap-highlight-color:transparent;
+  transition:
+    transform .18s cubic-bezier(.2,.8,.2,1),
+    box-shadow .18s ease,
+    background .18s ease,
+    color .18s ease,
+    border-color .18s ease;
+}
+
+button:not(:disabled):hover,
+.link-btn:hover,
+.text-button:hover,
+.cancel-btn:hover,
+.close:hover,
+.password-field button:hover{
+  transform:translateY(-2px);
+}
+
+button:not(:disabled):active,
+.link-btn:active,
+.text-button:active,
+.cancel-btn:active,
+.close:active,
+.password-field button:active{
+  transform:translateY(0) scale(.96);
+  transition-duration:.08s;
+}
+
+.add-btn,
+.login-submit{
+  position:relative;
+  overflow:hidden;
+  isolation:isolate;
+}
+.add-btn::after,
+.login-submit::after{
+  content:"";
+  position:absolute;
+  top:-80%;
+  left:-35%;
+  width:24%;
+  height:260%;
+  background:rgba(255,255,255,.32);
+  transform:rotate(24deg) translateX(-180%);
+  transition:transform .55s cubic-bezier(.2,.8,.2,1);
+  z-index:-1;
+}
+.add-btn:hover::after,
+.login-submit:hover::after{
+  transform:rotate(24deg) translateX(650%);
+}
+
+.nav{
+  transition:transform .18s ease,background .18s ease,color .18s ease,box-shadow .18s ease;
+}
+.nav:active{transform:scale(.97)}
+
+.close{
+  transition:transform .18s ease,background .18s ease,color .18s ease;
+}
+.close:hover{background:#fee2e2;color:#dc2626;transform:rotate(90deg)}
+
+.link-btn{
+  position:relative;
+}
+.link-btn::after{
+  content:"";
+  position:absolute;
+  left:0;
+  right:100%;
+  bottom:-3px;
+  height:1px;
+  background:currentColor;
+  transition:right .25s ease;
+}
+.link-btn:hover::after{right:0}
+
+.text-button:hover{
+  color:#1d4ed8;
+  text-shadow:0 3px 10px rgba(37,99,235,.18);
+}
+
+.cancel-btn:hover{
+  border-color:#a9b9d7;
+  box-shadow:0 7px 16px rgba(15,23,42,.08);
+}
+
 .wave-icon{
   animation:icon-soft-turn 20s cubic-bezier(.45,.05,.55,.95) infinite;
 }
