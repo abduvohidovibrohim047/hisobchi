@@ -5,6 +5,53 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt
 const todayISO = () => new Date().toISOString().slice(0, 10);
 
 async function api(path, options = {}) {
+  if (window.location.hostname.endsWith("github.io")) {
+    const storageKey = "hisobchi_github_pages_v1";
+    const getLocalData = () => JSON.parse(localStorage.getItem(storageKey) || '{"orders":[],"expenses":[]}');
+    const setLocalData = value => localStorage.setItem(storageKey, JSON.stringify(value));
+    const method = options.method || "GET";
+    if (path === "/api/state" && method === "GET") return getLocalData();
+
+    const body = options.body ? JSON.parse(options.body) : {};
+    const localData = getLocalData();
+    if (path === "/api/orders" && method === "POST") {
+      const order = {
+        id: Date.now(),
+        name: String(body.name).trim(),
+        phone: String(body.phone).trim(),
+        product: String(body.product).trim(),
+        quantity: Number(body.quantity),
+        price: Number(body.price),
+        total: Math.round(Number(body.quantity) * Number(body.price)),
+        note: String(body.note || "").trim(),
+        date: body.date || todayISO(),
+        status: "Yangi"
+      };
+      localData.orders.push(order);
+      setLocalData(localData);
+      return order;
+    }
+    const statusMatch = path.match(/^\/api\/orders\/(\d+)\/status$/);
+    if (statusMatch && method === "PATCH") {
+      const order = localData.orders.find(item => item.id === Number(statusMatch[1]));
+      if (!order) throw new Error("Buyurtma topilmadi.");
+      order.status = body.status;
+      setLocalData(localData);
+      return order;
+    }
+    if (path === "/api/expenses" && method === "POST") {
+      const expense = { id: Date.now(), title: String(body.title).trim(), amount: Number(body.amount), date: body.date || todayISO() };
+      localData.expenses.push(expense);
+      setLocalData(localData);
+      return expense;
+    }
+    const expenseMatch = path.match(/^\/api\/expenses\/(\d+)$/);
+    if (expenseMatch && method === "DELETE") {
+      localData.expenses = localStorageData(localData.expenses, Number(expenseMatch[1]));
+      setLocalData(localData);
+      return null;
+    }
+  }
   const response = await fetch(path, {
     ...options,
     headers: { "Content-Type": "application/json", ...(options.headers || {}) }
@@ -14,6 +61,10 @@ async function api(path, options = {}) {
     throw new Error(body.error || "Server bilan aloqa xatosi.");
   }
   return response.status === 204 ? null : response.json();
+}
+
+function localStorageData(expenses, id) {
+  return expenses.filter(item => item.id !== id);
 }
 
 async function loadData() {
