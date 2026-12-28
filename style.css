@@ -492,3 +492,164 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   .login-brand{left:24px}
   .login-copy h1{font-size:28px}
 }
+
+/* Extended color and motion system */
+:root{
+  --coral:#f97316;
+  --cyan:#06b6d4;
+  --violet:#7c3aed;
+  --rose:#e11d48;
+  --lime:#65a30d;
+}
+
+.sidebar{
+  background:
+    radial-gradient(circle at 20px 85%,rgba(37,99,235,.08),transparent 180px),
+    #fff;
+}
+
+.brand-icon{
+  background:linear-gradient(145deg,#2563eb 10%,#7c3aed 92%);
+  box-shadow:0 10px 22px rgba(124,58,237,.28);
+}
+
+.nav.active{
+  background:linear-gradient(90deg,#eef4ff,#f5f3ff);
+  border-color:#d8e3ff;
+  box-shadow:0 7px 16px rgba(37,99,235,.09);
+}
+.nav.active::before{
+  content:"";
+  width:3px;
+  height:22px;
+  margin-left:-12px;
+  border-radius:999px;
+  background:linear-gradient(#2563eb,#7c3aed);
+  animation:accent-grow .3s ease-out both;
+}
+
+.welcome{
+  background:
+    radial-gradient(circle at 85% 15%,rgba(34,211,238,.34),transparent 180px),
+    linear-gradient(115deg,#1e3a8a 0%,#2563eb 58%,#7c3aed 100%);
+}
+.welcome-art svg{
+  color:rgba(255,255,255,.78);
+  filter:drop-shadow(0 10px 18px rgba(15,23,42,.18));
+}
+
+.stat-card.green-accent{background:linear-gradient(145deg,#fff,#f0fdf4)}
+.stat-card.blue-accent{background:linear-gradient(145deg,#fff,#eff6ff)}
+.stat-card.orange-accent{background:linear-gradient(145deg,#fff,#fff7ed)}
+.stat-card.purple-accent{background:linear-gradient(145deg,#fff,#faf5ff)}
+
+.stat-icon.green{
+  color:#059669;
+  background:linear-gradient(145deg,#ecfdf5,#d1fae5);
+}
+.stat-icon.blue{
+  color:#2563eb;
+  background:linear-gradient(145deg,#eff6ff,#dbeafe);
+}
+.stat-icon.orange{
+  color:#ea580c;
+  background:linear-gradient(145deg,#fff7ed,#ffedd5);
+}
+.stat-icon.purple{
+  color:#7c3aed;
+  background:linear-gradient(145deg,#faf5ff,#ede9fe);
+}
+
+.panel{
+  overflow:hidden;
+  position:relative;
+}
+.panel::before{
+  content:"";
+  position:absolute;
+  inset:0 auto auto 0;
+  width:100%;
+  height:2px;
+  background:linear-gradient(90deg,#2563eb,#06b6d4,#7c3aed);
+  opacity:.68;
+  transform:scaleX(.18);
+  transform-origin:left;
+  transition:transform .35s ease;
+}
+.panel:hover::before{transform:scaleX(1)}
+
+.progress i{
+  background:linear-gradient(90deg,#2563eb,#06b6d4);
+  box-shadow:0 0 10px rgba(6,182,212,.25);
+  animation:bar-load .8s .15s ease-out both;
+}
+.orange-progress i{
+  background:linear-gradient(90deg,#f97316,#e11d48);
+  box-shadow:0 0 10px rgba(249,115,22,.22);
+}
+
+.status-yangi{background:#dbeafe;color:#1d4ed8}
+.status-jarayonda{background:#ffedd5;color:#c2410c}
+.status-bajarildi{background:#d1fae5;color:#047857}
+.status-bekor{background:#ffe4e6;color:#be123c}
+
+.filters input:focus,.filters select:focus,
+.modal input:focus,.modal textarea:focus{
+  border-color:#7c3aed;
+  box-shadow:0 0 0 3px rgba(124,58,237,.12);
+}
+
+.add-btn{
+  background:linear-gradient(135deg,#2563eb,#7c3aed);
+  background-size:180% 180%;
+  animation:gradient-drift 5s ease infinite;
+}
+.add-btn:hover{
+  background:linear-gradient(135deg,#1d4ed8,#6d28d9);
+  box-shadow:0 12px 26px rgba(124,58,237,.28);
+}
+
+.nav-icon svg,.stat-icon svg,.round-icon svg,.icon-btn svg,.button-icon{
+  transition:transform .22s cubic-bezier(.2,.8,.2,1),filter .22s ease;
+}
+.nav:hover .nav-icon svg{filter:drop-shadow(0 3px 5px rgba(37,99,235,.22))}
+.stat-card:hover .stat-icon svg{animation:icon-pop .32s ease-out both}
+
+.help-card{
+  background:
+    radial-gradient(circle at 90% 15%,rgba(124,58,237,.12),transparent 85px),
+    linear-gradient(145deg,#f7f8ff,#eef7ff);
+}
+
+.toast{
+  background:linear-gradient(135deg,#172033,#1e3a8a);
+  border-left:3px solid #06b6d4;
+  box-shadow:0 16px 38px rgba(30,58,138,.28);
+}
+
+.login-submit{
+  background:linear-gradient(135deg,#2563eb,#7c3aed,#06b6d4);
+  background-size:220% 220%;
+  animation:gradient-drift 6s ease infinite;
+}
+.login-submit:hover{box-shadow:0 16px 32px rgba(124,58,237,.32)}
+
+.login-visual-card{
+  background:linear-gradient(145deg,rgba(255,255,255,.18),rgba(255,255,255,.08));
+  border-color:rgba(255,255,255,.32);
+}
+
+@keyframes accent-grow{
+  from{transform:scaleY(.2);opacity:0}
+  to{transform:scaleY(1);opacity:1}
+}
+@keyframes bar-load{
+  from{width:0}
+}
+@keyframes icon-pop{
+  50%{transform:rotate(-5deg) scale(1.18)}
+}
+@keyframes gradient-drift{
+  0%,100%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+}
