@@ -538,26 +538,29 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   filter:drop-shadow(0 10px 18px rgba(15,23,42,.18));
 }
 
-.stat-card.green-accent{background:linear-gradient(145deg,#fff,#f0fdf4)}
-.stat-card.blue-accent{background:linear-gradient(145deg,#fff,#eff6ff)}
-.stat-card.orange-accent{background:linear-gradient(145deg,#fff,#fff7ed)}
-.stat-card.purple-accent{background:linear-gradient(145deg,#fff,#faf5ff)}
+.stat-card,
+.stat-card.green-accent,
+.stat-card.blue-accent,
+.stat-card.orange-accent,
+.stat-card.purple-accent{
+  background:#fff;
+}
 
 .stat-icon.green{
   color:#059669;
-  background:linear-gradient(145deg,#ecfdf5,#d1fae5);
+  background:#ecfdf5;
 }
 .stat-icon.blue{
   color:#2563eb;
-  background:linear-gradient(145deg,#eff6ff,#dbeafe);
+  background:#eff6ff;
 }
 .stat-icon.orange{
   color:#ea580c;
-  background:linear-gradient(145deg,#fff7ed,#ffedd5);
+  background:#fff7ed;
 }
 .stat-icon.purple{
   color:#7c3aed;
-  background:linear-gradient(145deg,#faf5ff,#ede9fe);
+  background:#faf5ff;
 }
 
 .panel{
