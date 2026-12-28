@@ -1171,3 +1171,20 @@ button:not(:disabled):active,
     transition:none;
   }
 }
+
+/* Remove active/hover color frame around Orders */
+.sidebar .nav[data-page="orders"],
+.sidebar .nav[data-page="orders"]:hover,
+.sidebar .nav[data-page="orders"].active,
+.sidebar .nav[data-page="orders"]:focus,
+.sidebar .nav[data-page="orders"]:focus-visible{
+  background:transparent !important;
+  background-image:none !important;
+  border:0 !important;
+  outline:0 !important;
+  box-shadow:none !important;
+  color:#718097 !important;
+}
+.sidebar .nav[data-page="orders"].active{
+  color:#718097 !important;
+}
