@@ -558,7 +558,7 @@ function navigate(page) {
     if (active) n.setAttribute("aria-current", "page");
     else n.removeAttribute("aria-current");
   });
-  const titles = { dashboard: "Umumiy ko‘rinish", orders: "Buyurtmalar", customers: "Mijozlar", expenses: "Xarajatlar", reports: "Hisobotlar" };
+  const titles = { dashboard: "Umumiy ko‘rinish", orders: "Buyurtmalar", customers: "Mijozlar", expenses: "Xarajatlar", reports: "Hisobotlar", faq: "FAQ", contact: "Aloqa" };
   $("#crumbTitle").textContent = titles[page];
   $("#pageTitle").innerHTML = page === "dashboard" ? 'Xush kelibsiz! <svg class="wave-icon" viewBox="0 0 24 24" aria-label="Salom"><path d="M8 11V5a1.5 1.5 0 0 1 3 0v5-7a1.5 1.5 0 0 1 3 0v7-5a1.5 1.5 0 0 1 3 0v6-3a1.5 1.5 0 0 1 3 0v5c0 5-3 8-8 8-3 0-5-1-7-4l-3-4a1.5 1.5 0 0 1 2-2l3 3"/></svg>' : titles[page];
 }
@@ -729,9 +729,6 @@ $("#contactForm").addEventListener("submit", event => {
   form.reset();
 });
 
-$("#backToTop").addEventListener("click", () => {
-  window.scrollTo({ top: 0, behavior: "smooth" });
-});
 
 function applyTheme(theme) {
   document.documentElement.dataset.theme = theme;

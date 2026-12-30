@@ -1401,7 +1401,7 @@ button:not(:disabled):active,
     bottom:10px;
     height:64px;
     display:grid;
-    grid-template-columns:repeat(5,1fr);
+    grid-template-columns:repeat(7,1fr);
     align-items:center;
     border:1px solid rgba(226,232,240,.9);
     border-radius:18px;
@@ -2216,6 +2216,17 @@ td{
 }
 .modal-card{
   border-top:3px solid #2563eb;
+}
+
+.faq-page-panel{
+  max-width:880px;
+  min-height:220px;
+}
+.contact-layout{
+  max-width:720px;
+}
+.contact-page-panel{
+  min-height:420px;
 }
 
 @media(max-width:760px){

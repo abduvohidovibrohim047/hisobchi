@@ -26,7 +26,7 @@
       }
     };
   </script>
-  <link rel="stylesheet" href="style.css?v=1bea74e">
+  <link rel="stylesheet" href="style.css?v=sidebar-support">
 </head>
 <body class="min-h-screen bg-slate-50 text-slate-800">
   <a class="skip-link" href="#mainContent">Asosiy kontentga o‘tish</a>
@@ -80,6 +80,9 @@
     <div class="side-label">MOLIYA</div>
     <button class="nav" data-page="expenses"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/><path d="m15 5 4 2-4 2m-6 3-4 2 4 2"/></svg></span> Xarajatlar</button>
     <button class="nav" data-page="reports"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span> Hisobotlar</button>
+    <div class="side-label">YORDAM</div>
+    <button class="nav" data-page="faq"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.8 9a2.3 2.3 0 1 1 3.5 2c-.8.5-1.3.9-1.3 2M12 16h.01"/></svg></span> FAQ</button>
+    <button class="nav" data-page="contact"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span> Aloqa</button>
     <div class="sidebar-bottom"><div class="help-card"><span class="help-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg></span><strong>Biznesingiz nazoratda</strong><p>Buyurtma va hisob-kitoblaringizni bir joyda boshqaring.</p></div><div class="profile"><div class="avatar">A</div><div><strong>Administrator</strong><small>Admin hisob</small></div><button class="logout-btn" id="logoutBtn" type="button" title="Tizimdan chiqish" aria-label="Tizimdan chiqish"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5H5v14h5M14 8l4 4-4 4M18 12H9"/></svg></button><span class="online"></span></div></div>
   </aside>
 
@@ -178,43 +181,33 @@
       <div class="stats grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4"><article class="stat-card"><div class="stat-top"><span>Tushum</span><i class="stat-icon green"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M9 5h10v10"/></svg></i></div><strong id="reportRevenue">0 so‘m</strong></article><article class="stat-card"><div class="stat-top"><span>Xarajat</span><i class="stat-icon orange"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/></svg></i></div><strong id="reportExpenses">0 so‘m</strong></article><article class="stat-card"><div class="stat-top"><span>Sof foyda</span><i class="stat-icon purple"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg></i></div><strong id="reportProfit">0 so‘m</strong></article><article class="stat-card"><div class="stat-top"><span>Bajarilgan</span><i class="stat-icon blue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></i></div><strong id="reportDone">0</strong></article></div>
       <div class="panel report-note"><h3>Hisoblash tartibi</h3><p><b>Tushum</b> — holati «Bajarildi» bo‘lgan buyurtmalar summasi.</p><p><b>Sof foyda</b> — tushumdan kiritilgan xarajatlar ayirilgan qiymat.</p><p class="muted">Ushbu boshlang‘ich versiyada ma’lumotlar shu brauzer qurilmasida saqlanadi. Brauzer ma’lumotlari tozalansa, yozuvlar yo‘qolishi mumkin. Haqiqiy ko‘p foydalanuvchili tizim uchun server va ma’lumotlar bazasi kerak.</p></div>
     </section>
-    <section class="support-section" aria-label="FAQ va aloqa">
-      <div class="faq-panel">
-        <div class="support-heading"><span class="eyebrow">YORDAM MARKAZI</span><h2>Ko‘p so‘raladigan savollar</h2></div>
+    <section class="page" id="faq">
+      <div class="section-toolbar"><div><h2>FAQ</h2><p>Ko‘p so‘raladigan savollar.</p></div></div>
+      <div class="faq-panel faq-page-panel">
         <div class="faq-list">
-          <details>
-            <summary>Ma’lumotlar qayerda saqlanadi?<span>+</span></summary>
-            <p>Hozirgi versiyada server rejimida ma’lumotlar <code>data.json</code> faylida, GitHub Pages demo rejimida esa brauzeringizning localStorage xotirasida saqlanadi.</p>
-          </details>
-          <details>
-            <summary>Tushum qanday hisoblanadi?<span>+</span></summary>
-            <p>Tushum holati «Bajarildi» bo‘lgan barcha buyurtmalar summasi asosida hisoblanadi. Sof foyda tushumdan umumiy xarajatlarni ayirish orqali topiladi.</p>
-          </details>
-          <details>
-            <summary>Hisobotni qanday yuklab olaman?<span>+</span></summary>
-            <p>Hisobotlar sahifasidagi «Excel/CSV yuklab olish» tugmasini bosing. Yuklanadigan fayl Excel va boshqa jadval dasturlarida ochiladi.</p>
-          </details>
-          <details>
-            <summary>Demo ma’lumotlarini tozalash mumkinmi?<span>+</span></summary>
-            <p>Hozircha brauzer sozlamalaridan saytning localStorage ma’lumotlarini tozalashingiz mumkin. Bu demo buyurtmalar va xarajatlarni tiklaydi.</p>
-          </details>
+          <details open><summary>Ma’lumotlar qayerda saqlanadi?<span>+</span></summary><p>Server rejimida ma’lumotlar <code>data.json</code> faylida, GitHub Pages demo rejimida esa brauzeringizning localStorage xotirasida saqlanadi.</p></details>
+          <details><summary>Tushum qanday hisoblanadi?<span>+</span></summary><p>Tushum holati «Bajarildi» bo‘lgan barcha buyurtmalar summasi asosida, sof foyda esa tushumdan xarajatlarni ayirish orqali hisoblanadi.</p></details>
+          <details><summary>Hisobotni qanday yuklab olaman?<span>+</span></summary><p>Hisobotlar sahifasidagi «Excel/CSV yuklab olish» tugmasini bosing. Fayl Excel yoki boshqa jadval dasturlarida ochiladi.</p></details>
+          <details><summary>Demo ma’lumotlarini tozalash mumkinmi?<span>+</span></summary><p>Saqlangan sayt ma’lumotlarini brauzer sozlamalaridan tozalashingiz mumkin. Bu demo ma’lumotlarni tiklaydi.</p></details>
         </div>
       </div>
-      <aside class="contact-panel">
-        <span class="eyebrow">ALoqA</span>
-        <h2>Yordam kerakmi?</h2>
-        <p>Hisobchi bilan ishlash, sozlash yoki hisobot mavzusida savolingiz bo‘lsa, bog‘laning.</p>
-        <form id="contactForm" class="contact-form">
-          <label for="contactName">Ismingiz</label>
-          <input id="contactName" name="name" required maxlength="80" placeholder="Ismingiz">
-          <label for="contactMessage">Xabaringiz</label>
-          <textarea id="contactMessage" name="message" required rows="3" maxlength="500" placeholder="Savolingizni yozing"></textarea>
-          <button type="submit" class="add-btn">Xabar yuborish <span aria-hidden="true">→</span></button>
-        </form>
-        <div class="contact-meta"><a href="mailto:support@hisobchi.uz">support@hisobchi.uz</a><span>+998 90 000 00 00</span></div>
-      </aside>
     </section>
-    <footer class="site-footer"><strong>hisobchi</strong><span>© 2026. Barcha huquqlar himoyalangan.</span><button type="button" id="backToTop">Yuqoriga ↑</button></footer>
+    <section class="page" id="contact">
+      <div class="section-toolbar"><div><h2>Aloqa</h2><p>Yordam yoki savol uchun bog‘laning.</p></div></div>
+      <div class="contact-layout">
+        <aside class="contact-panel contact-page-panel">
+          <span class="eyebrow">ALoqA</span>
+          <h2>Yordam kerakmi?</h2>
+          <p>Hisobchi bilan ishlash, sozlash yoki hisobot mavzusida savolingiz bo‘lsa, bog‘laning.</p>
+          <form id="contactForm" class="contact-form">
+            <label for="contactName">Ismingiz</label><input id="contactName" name="name" required maxlength="80" placeholder="Ismingiz">
+            <label for="contactMessage">Xabaringiz</label><textarea id="contactMessage" name="message" required rows="5" maxlength="500" placeholder="Savolingizni yozing"></textarea>
+            <button type="submit" class="add-btn">Xabar yuborish <span aria-hidden="true">→</span></button>
+          </form>
+          <div class="contact-meta"><a href="mailto:support@hisobchi.uz">support@hisobchi.uz</a><span>+998 90 000 00 00</span></div>
+        </aside>
+      </div>
+    </section>
   </main>
 
   <div class="modal" id="orderModal" role="dialog" aria-modal="true" aria-labelledby="orderModalTitle"><div class="modal-card"><div class="modal-head"><div><span class="eyebrow">YANGI YOZUV</span><h2 id="orderModalTitle">Buyurtma qo‘shish</h2></div><button class="close" type="button" data-close="orderModal" aria-label="Yopish">×</button></div><form id="orderForm"><label>Mijoz ismi<input name="name" required maxlength="80" placeholder="Masalan: Ali Valiyev"></label><label>Telefon raqami<input name="phone" required maxlength="20" placeholder="+998 90 123 45 67"></label><label>Mahsulot yoki xizmat<input name="product" required maxlength="100" placeholder="Mahsulot nomi"></label><div class="form-row"><label>Miqdor<input name="quantity" type="number" min="0.01" step="0.01" required placeholder="1"></label><label>Birlik narxi (so‘m)<input name="price" type="number" min="0" step="1" required placeholder="100000"></label></div><label>Izoh (ixtiyoriy)<textarea name="note" rows="2" placeholder="Qo‘shimcha ma’lumot"></textarea></label><div class="calculated" aria-live="polite">Jami summa <strong id="liveTotal">0 so‘m</strong></div><div class="modal-actions"><button type="button" class="cancel-btn" data-close="orderModal">Bekor qilish</button><button class="add-btn" type="submit">Saqlash</button></div></form></div></div>
@@ -227,8 +220,10 @@
     <button class="nav mobile-add" type="button" id="mobileQuickAdd" aria-label="Yangi buyurtma"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></button>
     <button class="nav" type="button" data-page="expenses" aria-label="Xarajatlar"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/></svg></span><small>Xarajatlar</small></button>
     <button class="nav" type="button" data-page="reports" aria-label="Hisobotlar"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><small>Hisobot</small></button>
+    <button class="nav" type="button" data-page="faq" aria-label="FAQ"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.8 9a2.3 2.3 0 1 1 3.5 2c-.8.5-1.3.9-1.3 2M12 16h.01"/></svg></span><small>FAQ</small></button>
+    <button class="nav" type="button" data-page="contact" aria-label="Aloqa"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><small>Aloqa</small></button>
   </nav>
   <div class="toast" id="toast"></div>
-  <script src="script.js?v=1bea74e"></script>
+  <script src="script.js?v=sidebar-support"></script>
 </body>
 </html>
