@@ -3123,3 +3123,16 @@ summary{
     scroll-behavior:auto !important;
   }
 }
+
+/* Theme switch icon contrast */
+:root:not([data-theme="dark"]) .theme-icon-moon,
+[data-theme="light"] .theme-icon-moon{
+  color:#0f172a;
+  stroke:#0f172a;
+  fill:rgba(15,23,42,.12);
+}
+[data-theme="dark"] .theme-icon-sun{
+  color:#f8fafc;
+  stroke:#f8fafc;
+  fill:rgba(248,250,252,.12);
+}
