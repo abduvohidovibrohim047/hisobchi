@@ -2229,6 +2229,33 @@ td{
   min-height:420px;
 }
 
+.sidebar{
+  overflow-y:auto;
+  scrollbar-width:thin;
+}
+.sidebar-bottom{
+  flex:0 0 auto;
+}
+.side-label{
+  flex:0 0 auto;
+}
+
+@media(max-width:760px){
+  body.authenticated .mobile-nav{
+    height:60px;
+  }
+  body.authenticated .mobile-nav .nav{
+    min-height:46px;
+  }
+  body.authenticated .mobile-nav .nav small{
+    font-size:7px;
+  }
+  body.authenticated .mobile-nav .mobile-add{
+    width:48px;
+    height:48px;
+  }
+}
+
 @media(max-width:760px){
   .main{
     padding-left:12px;

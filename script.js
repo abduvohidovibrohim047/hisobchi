@@ -149,7 +149,11 @@ function seedDemoData() {
   const storageKey = "hisobchi_github_pages_v1";
   const seedKey = "hisobchi_demo_seeded_v1";
   try {
-    if (localStorage.getItem(seedKey)) return;
+    const existing = JSON.parse(localStorage.getItem(storageKey) || "null");
+    if (existing && Array.isArray(existing.orders) && Array.isArray(existing.expenses)) {
+      localStorage.setItem(seedKey, "true");
+      return;
+    }
     const today = new Date();
     const iso = offset => {
       const date = new Date(today);

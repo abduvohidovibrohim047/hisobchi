@@ -38,6 +38,9 @@ function writeData(data) {
   }
   const tempFile = dataFile + ".tmp";
   fs.writeFileSync(tempFile, JSON.stringify(data, null, 2));
+  if (fs.existsSync(dataFile)) {
+    fs.unlinkSync(dataFile);
+  }
   fs.renameSync(tempFile, dataFile);
 }
 
