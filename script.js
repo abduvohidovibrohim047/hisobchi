@@ -791,10 +791,11 @@ $("#contactForm").addEventListener("submit", event => {
 
 function applyTheme(theme) {
   document.documentElement.dataset.theme = theme;
-  const toggle = $("#themeToggle");
   const dark = theme === "dark";
-  toggle.setAttribute("aria-label", dark ? "Kunduzgi mavzuni yoqish" : "Tungi mavzuni yoqish");
-  toggle.title = dark ? "Kunduzgi mavzu" : "Tungi mavzu";
+  document.querySelectorAll("#themeToggleSidebar, #themeToggleMobile").forEach(toggle => {
+    toggle.setAttribute("aria-label", dark ? "Kunduzgi mavzuni yoqish" : "Tungi mavzuni yoqish");
+    toggle.title = dark ? "Kunduzgi mavzu" : "Tungi mavzu";
+  });
   document.querySelector('meta[name="theme-color"]').setAttribute("content", dark ? "#0f172a" : "#1e293b");
 }
 
@@ -804,14 +805,16 @@ try {
 } catch {}
 applyTheme(savedTheme || document.documentElement.dataset.theme || "light");
 
-$("#themeToggle").addEventListener("click", () => {
+function toggleTheme() {
   const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
   try {
     localStorage.setItem("hisobchi_theme", nextTheme);
   } catch {}
   applyTheme(nextTheme);
   toast(nextTheme === "dark" ? "Tungi mavzu yoqildi" : "Kunduzgi mavzu yoqildi");
-});
+}
+$("#themeToggleSidebar").addEventListener("click", toggleTheme);
+$("#themeToggleMobile").addEventListener("click", toggleTheme);
 
 $("#mobileQuickAdd").addEventListener("click", () => openModal("orderModal"));
 
