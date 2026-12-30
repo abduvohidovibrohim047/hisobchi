@@ -156,23 +156,70 @@ function seedDemoData() {
       date.setDate(date.getDate() - offset);
       return toLocalISO(date);
     };
-    const orders = [
-      { id: 1001, name: "Dilshod Karimov", phone: "+998 90 123 45 67", product: "Korporativ sayt", quantity: 1, price: 1850000, total: 1850000, note: "To‘liq dizayn va integratsiya", date: iso(0), status: "Bajarildi" },
-      { id: 1002, name: "Malika Rahimova", phone: "+998 91 234 56 78", product: "Mobil ilova", quantity: 1, price: 3200000, total: 3200000, note: "MVP versiya", date: iso(1), status: "Jarayonda" },
-      { id: 1003, name: "Sardor Ismoilov", phone: "+998 93 345 67 89", product: "Brend identikasi", quantity: 1, price: 950000, total: 950000, note: "Logo va ranglar", date: iso(2), status: "Bajarildi" },
-      { id: 1004, name: "Nodira Ahmedova", phone: "+998 94 456 78 90", product: "Onlayn do‘kon", quantity: 1, price: 2750000, total: 2750000, note: "To‘lov integratsiyasi", date: iso(3), status: "Yangi" },
-      { id: 1005, name: "Jamshid Usmonov", phone: "+998 95 567 89 01", product: "CRM tizimi", quantity: 1, price: 4200000, total: 4200000, note: "Mijozlar va hisobotlar", date: iso(5), status: "Jarayonda" },
-      { id: 1006, name: "Aziza Karimova", phone: "+998 97 678 90 12", product: "SEO xizmatlari", quantity: 3, price: 650000, total: 1950000, note: "3 oy paket", date: iso(6), status: "Bajarildi" },
-      { id: 1007, name: "Bekzod Tursunov", phone: "+998 99 789 01 23", product: "Landing sahifa", quantity: 1, price: 780000, total: 780000, note: "Kampaniya sahifasi", date: iso(8), status: "Bekor qilindi" },
-      { id: 1008, name: "Madina Aliyeva", phone: "+998 88 890 12 34", product: "Telegram bot", quantity: 1, price: 1250000, total: 1250000, note: "Buyurtma avtomatizatsiyasi", date: iso(10), status: "Bajarildi" }
+    const customers = [
+      ["Dilshod Karimov", "+998 90 123 45 67"],
+      ["Malika Rahimova", "+998 91 234 56 78"],
+      ["Sardor Ismoilov", "+998 93 345 67 89"],
+      ["Nodira Ahmedova", "+998 94 456 78 90"],
+      ["Jamshid Usmonov", "+998 95 567 89 01"],
+      ["Aziza Karimova", "+998 97 678 90 12"],
+      ["Bekzod Tursunov", "+998 99 789 01 23"],
+      ["Madina Aliyeva", "+998 88 890 12 34"],
+      ["Shahzod Nabiyev", "+998 90 765 43 21"],
+      ["Gulnoza Mirzayeva", "+998 91 654 32 10"],
+      ["Akmal Raximov", "+998 93 543 21 09"],
+      ["Zarina Sobirova", "+998 94 432 10 98"],
+      ["Bobur Qodirov", "+998 95 321 09 87"],
+      ["Kamola Yusufova", "+998 97 210 98 76"],
+      ["Diyorbek Sattorov", "+998 99 109 87 65"],
+      ["Rayhona Xolmirzayeva", "+998 88 098 76 54"]
     ];
-    const expenses = [
-      { id: 2001, title: "Reklama byudjeti", amount: 850000, date: iso(0) },
-      { id: 2002, title: "Dizayner to‘lovi", amount: 640000, date: iso(2) },
-      { id: 2003, title: "Server va domen", amount: 420000, date: iso(4) },
-      { id: 2004, title: "Ofis xarajatlari", amount: 310000, date: iso(6) },
-      { id: 2005, title: "Mijoz bilan uchrashuv", amount: 180000, date: iso(9) }
+    const products = [
+      ["Korporativ sayt", 1850000],
+      ["Mobil ilova", 3200000],
+      ["Brend identikasi", 950000],
+      ["Onlayn do‘kon", 2750000],
+      ["CRM tizimi", 4200000],
+      ["SEO xizmati", 650000],
+      ["Landing sahifa", 780000],
+      ["Telegram bot", 1250000],
+      ["Tizim integratsiyasi", 2100000],
+      ["UI/UX dizayn", 1450000]
     ];
+    const statuses = ["Yangi", "Jarayonda", "Bajarildi", "Bajarildi", "Bajarildi", "Bekor qilindi"];
+    const notes = ["Mijoz talabiga ko‘ra", "Shartnoma bo‘yicha", "Tezkor loyiha", "Davr uchun paket", "Boshlang‘ich etap"];
+    let randomSeed = 2026;
+    const random = () => {
+      randomSeed = (randomSeed * 9301 + 49297) % 233280;
+      return randomSeed / 233280;
+    };
+    const orders = Array.from({ length: 24 }, (_, index) => {
+      const customer = customers[Math.floor(random() * customers.length)];
+      const product = products[Math.floor(random() * products.length)];
+      const quantity = product[0].includes("SEO") ? 1 + Math.floor(random() * 4) : 1;
+      const offset = Math.floor(random() * 45);
+      const price = product[1] + Math.floor(random() * 6) * 100000;
+      return {
+        id: 3000 + index,
+        name: customer[0],
+        phone: customer[1],
+        product: product[0],
+        quantity,
+        price,
+        total: quantity * price,
+        note: notes[Math.floor(random() * notes.length)],
+        date: iso(offset),
+        status: statuses[Math.floor(random() * statuses.length)]
+      };
+    }).sort((a, b) => b.date.localeCompare(a.date));
+
+    const expenseTitles = ["Reklama byudjeti", "Dizayner to‘lovi", "Server va domen", "Ofis xarajatlari", "Mijoz uchrashuvi", "Dasturchi to‘lovi", "Marketing materiali", "Transport xarajati"];
+    const expenses = Array.from({ length: 18 }, (_, index) => ({
+      id: 4000 + index,
+      title: expenseTitles[Math.floor(random() * expenseTitles.length)],
+      amount: 150000 + Math.floor(random() * 16) * 100000,
+      date: iso(Math.floor(random() * 45))
+    })).sort((a, b) => b.date.localeCompare(a.date));
     localStorage.setItem(storageKey, JSON.stringify({ orders, expenses }));
     localStorage.setItem(seedKey, "true");
   } catch {}
