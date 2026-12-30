@@ -1711,6 +1711,176 @@ body{
   border-color:#26344d;
 }
 
+.support-section{
+  display:grid;
+  grid-template-columns:minmax(0,1.65fr) minmax(260px,.75fr);
+  gap:12px;
+  margin:16px 0 12px;
+}
+.faq-panel,.contact-panel{
+  border:1px solid var(--line);
+  border-radius:14px;
+  background:#fff;
+  box-shadow:0 8px 24px rgba(15,23,42,.035);
+}
+.faq-panel{padding:18px}
+.support-heading h2,.contact-panel h2{
+  margin-top:5px;
+  font-size:18px;
+  color:var(--ink);
+}
+.faq-list{margin-top:12px}
+.faq-list details{
+  border-top:1px solid var(--line);
+}
+.faq-list details:last-child{border-bottom:1px solid var(--line)}
+.faq-list summary{
+  min-height:48px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  color:var(--ink);
+  font-size:11px;
+  font-weight:700;
+  cursor:pointer;
+  list-style:none;
+}
+.faq-list summary::-webkit-details-marker{display:none}
+.faq-list summary span{
+  width:24px;
+  height:24px;
+  flex:0 0 24px;
+  border-radius:7px;
+  display:grid;
+  place-items:center;
+  background:#eff6ff;
+  color:#2563eb;
+  transition:.18s ease;
+}
+.faq-list details[open] summary span{
+  transform:rotate(45deg);
+  background:#ede9fe;
+  color:#7c3aed;
+}
+.faq-list details p{
+  padding:0 36px 14px 0;
+  color:var(--muted);
+  font-size:10px;
+  line-height:1.65;
+}
+.faq-list code{
+  font-family:'Fira Code',monospace;
+  font-size:.95em;
+}
+.contact-panel{
+  position:relative;
+  overflow:hidden;
+  padding:18px;
+  background:
+    radial-gradient(circle at 92% 10%,rgba(6,182,212,.12),transparent 100px),
+    linear-gradient(135deg,#fff,#f8fafc);
+}
+.contact-panel>p{
+  margin:7px 0 14px;
+  color:var(--muted);
+  font-size:10px;
+  line-height:1.55;
+}
+.contact-form{
+  display:grid;
+  gap:7px;
+}
+.contact-form label{
+  color:var(--muted);
+  font-size:9px;
+  font-weight:700;
+}
+.contact-form input,.contact-form textarea{
+  width:100%;
+  border:1px solid var(--line);
+  border-radius:8px;
+  background:#fff;
+  color:var(--ink);
+  padding:9px 10px;
+  font-size:10px;
+  outline:none;
+  resize:none;
+}
+.contact-form input:focus,.contact-form textarea:focus{
+  border-color:#93c5fd;
+  box-shadow:0 0 0 3px rgba(37,99,235,.08);
+}
+.contact-form .add-btn{
+  width:100%;
+  margin-top:3px;
+  min-height:38px;
+}
+.contact-meta{
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  margin-top:12px;
+  color:var(--muted);
+  font-size:9px;
+}
+.contact-meta a{
+  color:#2563eb;
+  text-decoration:none;
+}
+.site-footer{
+  min-height:62px;
+  margin-top:4px;
+  border-top:1px solid var(--line);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  color:var(--muted);
+  font-size:9px;
+}
+.site-footer strong{
+  color:var(--ink);
+  font-size:13px;
+}
+.site-footer button{
+  border:0;
+  background:transparent;
+  color:#2563eb;
+  font-size:9px;
+  font-weight:700;
+}
+
+[data-theme="dark"] .faq-panel,
+[data-theme="dark"] .contact-panel,
+[data-theme="dark"] .contact-form input,
+[data-theme="dark"] .contact-form textarea{
+  background:#172033;
+  border-color:#26344d;
+  color:#f8fafc;
+}
+[data-theme="dark"] .faq-list summary span{
+  background:#1e293b;
+  color:#93c5fd;
+}
+[data-theme="dark"] .contact-panel{
+  background:
+    radial-gradient(circle at 92% 10%,rgba(6,182,212,.12),transparent 100px),
+    linear-gradient(135deg,#172033,#1e293b);
+}
+
+@media(max-width:1100px){
+  .support-section{grid-template-columns:1fr}
+  .contact-panel{min-height:auto}
+}
+@media(max-width:760px){
+  .support-section{margin-bottom:8px}
+  .faq-panel,.contact-panel{padding:14px}
+  .site-footer{
+    margin-bottom:78px;
+  }
+}
+
 @media(max-width:1100px){
   .insights-grid{
     grid-template-columns:1.4fr 1fr;

@@ -713,6 +713,26 @@ $("#exportBtn").addEventListener("click", () => {
 
 $("#today").textContent = new Date().toLocaleDateString("uz-UZ", { day:"numeric", month:"long", year:"numeric" });
 
+$("#contactForm").addEventListener("submit", event => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const fd = new FormData(form);
+  const name = String(fd.get("name") || "").trim();
+  const message = String(fd.get("message") || "").trim();
+  if (!name || !message) {
+    toast("Ism va xabar maydonlarini to‘ldiring.");
+    return;
+  }
+  const subject = encodeURIComponent(`Hisobchi xabari: ${name}`);
+  const body = encodeURIComponent(`${message}\n\nYuboruvchi: ${name}`);
+  window.location.href = `mailto:support@hisobchi.uz?subject=${subject}&body=${body}`;
+  form.reset();
+});
+
+$("#backToTop").addEventListener("click", () => {
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
 function applyTheme(theme) {
   document.documentElement.dataset.theme = theme;
   const toggle = $("#themeToggle");
