@@ -116,6 +116,12 @@
         <article class="stat-card"><div class="stat-top"><span>Xarajatlar</span><i class="stat-icon orange"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/></svg></i></div><div class="stat-main"><strong id="statExpenses">0 so‘m</strong><svg class="sparkline sparkline-orange" id="expensesSparkline" viewBox="0 0 72 24" aria-hidden="true"></svg></div><div class="stat-foot"><small class="muted">Kiritilgan xarajatlar</small><span class="stat-trend neutral" id="expenseTrend">Jami</span></div></article>
         <article class="stat-card"><div class="stat-top"><span>Sof foyda</span><i class="stat-icon purple"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg></i></div><div class="stat-main"><strong id="statProfit">0 so‘m</strong><svg class="sparkline sparkline-purple" id="profitSparkline" viewBox="0 0 72 24" aria-hidden="true"></svg></div><div class="stat-foot"><small class="muted">Tushum − xarajatlar</small><span class="stat-trend" id="profitTrend">Hisob</span></div></article>
       </div>
+      <section class="quick-actions" aria-label="Tezkor amallar">
+        <button type="button" data-action="order"><span class="quick-icon blue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><span><strong>Yangi buyurtma</strong><small>Buyurtma qo‘shish</small></span></button>
+        <button type="button" data-action="expense"><span class="quick-icon orange"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/></svg></span><span><strong>Yangi xarajat</strong><small>Xarajat kiritish</small></span></button>
+        <button type="button" data-action="customers"><span class="quick-icon green"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span><strong>Mijozlar</strong><small>Mijozlar ro‘yxati</small></span></button>
+        <button type="button" data-action="reports"><span class="quick-icon purple"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span><strong>Hisobot</strong><small>Moliyaviy natija</small></span></button>
+      </section>
       <section class="insights-grid" aria-label="Aqlli tavsiyalar">
         <article class="insight-card insight-primary">
           <span class="eyebrow">AQlli tavsiya</span>
@@ -168,6 +174,13 @@
     <section class="page" id="customers">
       <div class="section-toolbar flex items-center justify-between"><div><h2>Mijozlar</h2><p>Buyurtma bergan mijozlaringiz ro‘yxati.</p></div><div class="pill" id="customerCount">0 ta mijoz</div></div>
       <div class="panel"><div class="filters"><input id="customerSearch" placeholder="Ism yoki telefon bo‘yicha qidirish..."></div><div class="table-wrap"><table><thead><tr><th>MIJOZ</th><th>TELEFON</th><th>BUYURTMALAR</th><th>JAMI XARID</th><th>OXIRGI BUYURTMA</th></tr></thead><tbody id="customersTable"></tbody></table></div><div class="empty" id="customersEmpty">Mijozlar hali qo‘shilmagan.</div></div>
+      <aside class="customer-drawer" id="customerDrawer" aria-label="Mijoz profili" aria-hidden="true">
+        <div class="customer-drawer-head"><div><span class="eyebrow">MIJOZ PROFILI</span><h3 id="customerDrawerName">Mijoz</h3></div><button type="button" id="customerDrawerClose" aria-label="Yopish">×</button></div>
+        <div class="customer-profile-hero"><span class="customer-profile-avatar" id="customerDrawerAvatar">M</span><div><strong id="customerDrawerPhone"></strong><small id="customerDrawerStatus">Faol mijoz</small></div></div>
+        <div class="customer-profile-stats"><div><span>Jami xarid</span><strong id="customerDrawerTotal">0 so‘m</strong></div><div><span>Buyurtmalar</span><strong id="customerDrawerCount">0</strong></div></div>
+        <div class="customer-profile-orders"><h4>Buyurtmalar tarixi</h4><div id="customerDrawerOrders"></div></div>
+        <button type="button" class="add-btn customer-drawer-add" id="customerDrawerAdd">Yangi buyurtma qo‘shish</button>
+      </aside>
     </section>
 
     <section class="page" id="expenses">

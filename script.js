@@ -495,7 +495,7 @@ function renderCustomers() {
   $("#customerCount").textContent = map.size + " ta mijoz";
   $("#customersTable").innerHTML = list.map(c => {
     const initials = c.name.split(/\s+/).slice(0, 2).map(part => part[0]).join("").toUpperCase();
-    return `<tr><td><div class="customer-cell"><span class="customer-avatar">${esc(initials)}</span><strong>${esc(c.name)}</strong></div></td><td>${esc(c.phone)}</td><td>${c.count}</td><td><strong>${money(c.total)}</strong></td><td>${dateFmt(c.last)}</td></tr>`;
+    return `<tr class="customer-row" data-customer-phone="${esc(c.phone)}"><td><div class="customer-cell"><span class="customer-avatar">${esc(initials)}</span><strong>${esc(c.name)}</strong></div></td><td>${esc(c.phone)}</td><td>${c.count}</td><td><strong>${money(c.total)}</strong></td><td>${dateFmt(c.last)}</td></tr>`;
   }).join("");
   $("#customersEmpty").style.display = list.length ? "none" : "block";
 }
@@ -691,6 +691,61 @@ $("#expensesTable").addEventListener("click", async e => {
 $("#orderSearch").addEventListener("input", renderOrders);
 $("#statusFilter").addEventListener("change", renderOrders);
 $("#customerSearch").addEventListener("input", renderCustomers);
+
+let selectedCustomerPhone = null;
+function openCustomerDrawer(phone) {
+  const customerOrders = data.orders.filter(order => order.phone === phone);
+  if (!customerOrders.length) return;
+  const customer = customerOrders[0];
+  const total = customerOrders.reduce((sum, order) => sum + Number(order.total || 0), 0);
+  const initials = customer.name.split(/\s+/).slice(0, 2).map(part => part[0]).join("").toUpperCase();
+  selectedCustomerPhone = phone;
+  $("#customerDrawerName").textContent = customer.name;
+  $("#customerDrawerAvatar").textContent = initials;
+  $("#customerDrawerPhone").textContent = customer.phone;
+  $("#customerDrawerStatus").textContent = customerOrders.some(order => order.status === "Yangi") ? "Yangi buyurtma mavjud" : "Aktiv mijoz";
+  $("#customerDrawerTotal").textContent = money(total);
+  $("#customerDrawerCount").textContent = customerOrders.length;
+  $("#customerDrawerOrders").innerHTML = [...customerOrders].reverse().slice(0, 5).map(order =>
+    `<div class="customer-order-item"><div><strong>${esc(order.product)}</strong><small>${dateFmt(order.date)}</small></div><div><strong>${money(order.total)}</strong>${statusHTML(order.status)}</div></div>`
+  ).join("");
+  $("#customerDrawer").classList.add("show");
+  $("#customerDrawer").setAttribute("aria-hidden", "false");
+}
+function closeCustomerDrawer() {
+  $("#customerDrawer").classList.remove("show");
+  $("#customerDrawer").setAttribute("aria-hidden", "true");
+  selectedCustomerPhone = null;
+}
+
+$("#customersTable").addEventListener("click", event => {
+  const row = event.target.closest("[data-customer-phone]");
+  if (row) openCustomerDrawer(row.dataset.customerPhone);
+});
+$("#customerDrawerClose").addEventListener("click", closeCustomerDrawer);
+$("#customerDrawerAdd").addEventListener("click", () => {
+  if (!selectedCustomerPhone) return;
+  const customer = data.orders.find(order => order.phone === selectedCustomerPhone);
+  closeCustomerDrawer();
+  openModal("orderModal");
+  if (customer) {
+    const form = $("#orderForm");
+    form.elements.name.value = customer.name;
+    form.elements.phone.value = customer.phone;
+  }
+});
+
+document.querySelectorAll("[data-action]").forEach(button => {
+  button.addEventListener("click", () => {
+    const action = button.dataset.action;
+    if (action === "order") openModal("orderModal");
+    if (action === "expense") {
+      $("#expenseForm").date.value = todayISO();
+      openModal("expenseModal");
+    }
+    if (action === "customers" || action === "reports") navigate(action);
+  });
+});
 $("#analyticsPeriod").addEventListener("change", () => {
   const periodText = { "7": "Oxirgi 7 kun", "30": "Oxirgi 30 kun", all: "Barcha davr" };
   $("#analyticsPeriod").closest(".analytics-panel").querySelector(".panel-head p").textContent =
